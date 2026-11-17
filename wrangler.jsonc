@@ -1,0 +1,19 @@
+{
+  // ポートフォリオ（静的サイト）を Cloudflare Workers の静的アセットとして配信する設定。
+  // Worker のコードは持たない（assets だけ）。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kiyo-portfolio",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./out",
+    // 存在しないパスは out/404.html を返す
+    "not_found_handling": "404-page"
+  },
+  // プレビュー用の URL は出さない
+  "preview_urls": false,
+  // 独自ドメインで出すため、*.workers.dev では出さない（同じサイトが2つの URL で見えるのを防ぐ）
+  "workers_dev": false,
+  // 配信先。custom_domain なので、デプロイ時に Cloudflare が DNS と証明書を作る
+  "routes": [{ "pattern": "portfolio.voyageandcode.com", "custom_domain": true }]
+  // account_id は書かない（Public リポジトリにするため）。環境変数 CLOUDFLARE_ACCOUNT_ID で渡す
+}

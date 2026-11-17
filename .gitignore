@@ -1,0 +1,23 @@
+# secrets
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+*.key
+
+# cloudflare / build
+.wrangler/
+.open-next/
+.next/
+out/
+node_modules/
+
+# local
+.DS_Store
+.vscode/
+
+# next.js / typescript（生成物）
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*

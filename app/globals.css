@@ -1,0 +1,653 @@
+
+/* reset css*/
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 1rem;
+}
+p, h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+dd {
+  margin: 1rem;
+}
+
+input {
+  border-radius: 0;
+  border: none;
+  background-color: #ece6e7;
+  height: 24px;
+  width: 100%;
+}
+input.tarea {
+  line-height: 1.5;
+  height: 6em;
+}
+input:focus {
+  outline: none;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+:root {
+  --font-body: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
+  --font-display: var(--font-cormorant), var(--font-body);
+  --color-primary: #1C1C1E;
+  --color-button: #BF783A;
+  --color-paragraph: #666666; /* 白地でコントラスト比 4.5:1 以上（旧 #797979 は約 4.3:1） */
+  --color-button-text: rgb(255, 255, 255);
+  --color-background: #fff;
+}
+
+[data-theme="dark"] {
+  --color-primary: #fff;
+  --color-button: #fcc800;
+  --color-paragraph: #8a8a8a;
+  --color-button-text: rgb(0, 0, 0);
+  --color-background: #1C1C1E;
+}
+
+body {
+  /* 本文は読みやすいサンセリフ。日本語: Noto Sans JP → ヒラギノ角ゴ → システム */
+  font-family: var(--font-body);
+  line-height: 1.7;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-size: 16px;
+}
+
+a {
+  color: var(--color-anchor);
+}
+
+h1,
+h3,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+}
+
+header .title {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 21px;
+  color: var(--color-primary);
+}
+
+.container {
+  /* 本文の幅 800px ＋ 左右の余白。余白はスマホ 20px 〜 パソコン 64px */
+  --gutter: clamp(20px, 6vw, 64px);
+  max-width: calc(800px + var(--gutter) * 2);
+  margin: 0 auto;
+  margin-top: 0;
+  padding-inline: var(--gutter);
+}
+
+
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+/* Home と Contact は画面いっぱい（1画面に収め、上下中央に置く） */
+.content.is-home {
+  min-height: calc(100vh - 6rem);
+  min-height: calc(100svh - 6rem);
+}
+/* Profile・Skills・Works は中身の量に合わせてスクロール */
+.content.is-page {
+  justify-content: flex-start;
+  padding-block: 3rem 5rem;
+}
+.content.is-page .content-inner {
+  align-items: flex-start;
+}
+
+
+/* section .content-inner {
+  min-height: 200px;
+} */
+
+.content .menu p {
+  font-size: 1.2rem;
+  color: var(--color-paragraph);
+  font-weight: 700;
+}
+
+.content .menu {
+  font-size: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 200px;
+}
+
+.content .menu li {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.menu li .menu-arrow {
+  opacity: 0;
+  transform: translate(-10px, 0);
+}
+
+.menu li:hover .menu-arrow {
+  opacity: 1;
+  transition: all, 0.4s;
+  transform: translate(0, 0);
+}
+
+.content-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width:100%;
+}
+
+.content .primary-btn {
+  margin-top: 30px;
+  background-color: var(--color-button);
+  border-radius: 5px;
+  border: none;
+  color: var(--color-button-text);
+  padding: 15px 30px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* menu（<button> にしたので、ボタンの既定の見た目を消す） */
+.menu-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* タップ領域の最低限 */
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.menu-item[aria-current="page"] .menu-arrow,
+.menu-item:focus-visible .menu-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.menu-item:focus-visible,
+.lang-switch:focus-visible,
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+
+/* 英語ページの本文は Noto Sans（日本語の文字が出たときは Noto Sans JP → ヒラギノ） */
+.lang-en {
+  --font-body: var(--font-noto-sans), var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
+}
+
+/* 見出し・メニューは旧来の書体を残す */
+h1,
+h2,
+header .title,
+.content .menu {
+  font-family: var(--font-display);
+}
+h1 {
+  line-height: 1.15;
+}
+/* 余白は控えめに広げる（旧: H2 の上 1.5rem・項目の上 0.75rem）。
+   スマホ幅では旧値の約1.2倍、パソコン幅で約1.5倍まで。clamp で画面幅に合わせて間を取る */
+.main-content h2 {
+  font-size: 1.5rem;
+  margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  margin-bottom: 0.25rem;
+}
+.main-content li {
+  margin-top: clamp(0.9rem, 0.75rem + 0.5vw, 1.125rem);
+}
+.main-content li h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.main-content .tagline {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* home: 自己紹介 */
+.main-content .intro {
+  margin-top: 1rem;
+  max-width: 36em;
+  line-height: 1.7;
+  color: var(--color-paragraph);
+}
+
+/* header: 言語切り替え */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.lang-switch {
+  color: var(--color-primary);
+  text-decoration: underline;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* switch */
+.theme-color-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 120px;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #444;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #fcc800;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #fcc800;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+.slider {
+  border-radius: 34px;
+}
+
+.slider:before {
+  border-radius: 50%;
+}
+
+.icon-s {
+  font-size: 14px;
+}
+
+/* Contact */
+.contact-links {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-links a,
+.contact-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.contact-links a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-links a:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+.contact-pending {
+  color: var(--color-paragraph);
+}
+
+/* Contact: メールのコピーボタン */
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+}
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  /* 枠線はなし。ボタンだと分かる手がかりは、アイコン・ホバーの背景・フォーカスリングで残す */
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-paragraph);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.copy-btn:hover {
+  color: var(--color-primary);
+  background-color: rgba(128, 128, 128, 0.15);
+}
+.copy-btn:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+.copy-status {
+  font-size: 0.9rem;
+  color: var(--color-paragraph);
+}
+
+/* Profile・Works: 本文の下の箇条書き（長い本文を意味のまとまりで分けたもの） */
+.main-content .entry-points {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin-top: 0.25rem;
+}
+.main-content .entry-points li {
+  margin-top: 0.35rem;
+}
+.main-content .entry-points li::marker {
+  color: var(--color-paragraph);
+}
+
+/* 日本語の長文: 文節の途中で折れにくくする。auto-phrase は対応ブラウザ（Chromium 系）だけで効き、
+   ほかは通常の折り返しのまま。手で <br> を入れないのは、画面幅で改行位置が崩れるため */
+.main-content :is(p, li):lang(ja) {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* 狭い画面の日本語の本文は両端揃え（左寄せのままだと右端のでこぼこが目立つため）。
+   見出し・肩書き・ボタン・メニュー・リンクの行は対象外。英語は単語の間が開きすぎるので左揃えのまま。
+   auto-phrase と両端揃えを組み合わせると文節ごとに折れて字間が大きく開くので、この幅では通常の折り返しに戻す。
+   最終行は左揃えのまま（text-align-last は変えない） */
+@media (max-width: 640px) {
+  .main-content :is(p:not(.tagline, .entry-link), li:not(.contact-links li)):lang(ja) {
+    text-align: justify;
+    text-justify: inter-character;
+    word-break: normal;
+    /* pretty は行末をそろえない前提の調整で、両端揃えでは1文字ぶん短い行が増えて字間が開くため、通常の折り返しに */
+    text-wrap: wrap;
+  }
+  .main-content li h3:lang(ja) {
+    text-align: start;
+  }
+}
+
+/* Works: 本文の下の外部リンク（記事など）。本文中のリンクだと分かるように下線を付ける */
+.entry-link {
+  margin-top: 0.25rem;
+}
+.entry-link a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry-link a:hover {
+  color: var(--color-button);
+}
+
+/* Works: 作品の画像 */
+.work-gallery {
+  display: grid;
+  gap: 12px;
+  margin-top: 0.75rem;
+  max-width: 100%;
+}
+.work-gallery.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* 縦横比がちがう画像（1200×630）があっても、行の高さをそろえる */
+.work-gallery.grid img {
+  aspect-ratio: 1280 / 730;
+  object-fit: contain;
+  background-color: var(--color-background);
+}
+@media (max-width: 640px) {
+  .work-gallery.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+.work-gallery.pair {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+/* カルーセル: 縦長4枚を横一列に */
+.work-gallery.carousel {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  /* スマホ: 横にスワイプ（ページ全体は横にはみ出さない） */
+  .work-gallery.carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .work-gallery.carousel figure {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+}
+.work-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+.work-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+.work-gallery figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-paragraph);
+}
+
+/* ヘッダーを上に固定（sticky なので、本文はヘッダーの下から始まり隠れない） */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  align-items: center;
+  padding-block: 1.5rem 0.75rem;
+  background-color: var(--color-background);
+  /* 背景を画面の左右いっぱいまで伸ばす（本文が左右の余白からのぞかないように） */
+  box-shadow: 0 0 0 100vmax var(--color-background);
+  clip-path: inset(0 -100vmax);
+}
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* パソコン幅: 右のメニューを画面の上下中央に固定。本文はメニューの幅だけ右を空ける */
+@media (min-width: 641px) {
+  .content .menu {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    right: max(var(--gutter), calc((100vw - 800px) / 2));
+    z-index: 5;
+  }
+  .content-inner > section {
+    padding-right: 9rem;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 日本語版の名前だけ明朝（名刺と同じ Shippori Mincho B1） */
+.lang-ja .person-name {
+  font-family: var(--font-shippori), var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+/* Home の名前: 明朝の「ト」は縦画が字面の左から約0.3em内側にあり（字形の左の余白）、
+   下の「UI」より右にずれて見える。縦画が「UI」の左端にそろう値を実測で選んだ（日本語だけ。英語はずれなし） */
+.lang-ja .main-content .person-name {
+  margin-left: -0.27em;
+}
+
+/* 狭い画面: メニューは全ページ共通で、画面の上（ヘッダーのすぐ下）に5項目を横1列。
+   今いるページは ▷ ではなく下線で示す（▷ が文字の中に入ると左端がずれるため）。開閉の仕組みは作らない */
+@media (max-width: 640px) {
+  .content-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .content .menu {
+    order: -1;
+    position: static;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    /* 375px で 20px、320px でも1行に収まるよう画面幅に合わせて縮める */
+    font-size: clamp(17px, 5.4vw, 20px);
+  }
+  .content .menu li {
+    flex: 0 0 auto;
+  }
+  .menu .menu-arrow,
+  .content .menu svg {
+    display: none;
+  }
+  .menu [aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  /* どのページもメニューの位置を同じにする */
+  .content.is-page,
+  .content.is-home {
+    padding-block: 1.5rem 4rem;
+  }
+  /* Home と Contact: メニューは上に置いたまま、本文だけ残りの高さの上下中央に */
+  .content.is-home {
+    justify-content: flex-start;
+  }
+  .content.is-home .content-inner {
+    flex: 1 0 auto;
+  }
+  .content.is-home .content-inner > section {
+    margin-block: auto;
+  }
+  .main-content h1 {
+    font-size: 2.25rem;
+    overflow-wrap: anywhere;
+  }
+  .header-tools {
+    gap: 0.75rem;
+  }
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+ */
