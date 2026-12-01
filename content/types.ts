@@ -52,6 +52,8 @@ export type SiteContent = {
     linkedinLabel: string;
     linkedinUrl: string; // 空ならリンクにせず pendingNote を表示する
     pendingNote: string;
+    githubLabel: string;
+    githubUrl: string;
   };
   // 名前は profilePage.name を使う（表記を1か所で持つため）
   home: { tagline: string; intro: string; cta: string };

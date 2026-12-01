@@ -232,6 +232,8 @@ export const ja: SiteContent = {
     linkedinLabel: "LinkedIn",
     linkedinUrl: "https://www.linkedin.com/in/kiyonatracy/",
     pendingNote: "",
+    githubLabel: "GitHub",
+    githubUrl: "https://github.com/kiyomaron",
   },
   profilePage: {
     // 本名だけ（レジュメと同じ表記）。Home の見出しに使う

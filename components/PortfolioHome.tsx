@@ -5,7 +5,7 @@
 // 変更点: メニューを <li onClick> から <button> に変更（キーボード操作・読み上げに対応するため）。
 
 import { useEffect, useState } from "react";
-import { LuLinkedin, LuMail, LuMoon, LuSunMedium } from "react-icons/lu";
+import { LuGithub, LuLinkedin, LuMail, LuMoon, LuSunMedium } from "react-icons/lu";
 import { BiRightArrow } from "react-icons/bi";
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
@@ -161,6 +161,12 @@ export default function PortfolioHome({ content }: { content: SiteContent }) {
                     </span>
                   </span>
                 )}
+              </li>
+              <li>
+                <a href={content.contact.githubUrl} target="_blank" rel="noopener noreferrer">
+                  <LuGithub aria-hidden="true" />
+                  <span>{content.contact.githubLabel}</span>
+                </a>
               </li>
             </ul>
           </div>
